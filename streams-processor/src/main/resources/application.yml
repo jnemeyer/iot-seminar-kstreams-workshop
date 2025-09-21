@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: sensor-streams-processor
+  kafka:
+    bootstrap-servers: localhost:9092
+    streams:
+      application-id: sensor-processing-app
+      client-id: sensor-processor
+      properties:
+        processing.guarantee: exactly_once_v2
+        num.stream.threads: 2
+        commit.interval.ms: 1000
+        cache.max.bytes.buffering: 10240
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+
+logging:
+  level:
+    com.workshop: INFO
+    org.apache.kafka.streams: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,kafka-streams
+  endpoint:
+    health:
+      show-details: always
+
+# Workshop Topics Configuration
+workshop:
+  topics:
+    input: sensor-readings
+    config: sensor-config
+    # Exercise-specific topics (auto-created)
+    exercise1:
+      temperature: exercise1-temperature
+      building-a: exercise1-building-a
+      low-battery: exercise1-low-battery
+    exercise2:
+      temperature-f: exercise2-temperature-f
+      normalized: exercise2-normalized
+      enriched: exercise2-enriched
+    exercise3:
+      sensor-counts: exercise3-sensor-counts
+      temp-averages: exercise3-temp-averages
+      max-temperatures: exercise3-max-temperatures
+    exercise4:
+      comfort-analysis: exercise4-comfort-analysis
+      environmental-alerts: exercise4-environmental-alerts
+    exercise5:
+      enriched-readings: exercise5-enriched-readings
+      threshold-alerts: exercise5-threshold-alerts
+    exercise6:
+      activity-windows: exercise6-activity-windows
+      hourly-temp-averages: exercise6-hourly-temp-averages
+      peak-activity: exercise6-peak-activity
